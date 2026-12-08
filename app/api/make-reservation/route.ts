@@ -6,6 +6,7 @@ export async function POST(request: Request) {
     const body = await request.json()
     const {
       name,
+      email,
       phone,
       location,
       check_in_date,
@@ -27,6 +28,7 @@ export async function POST(request: Request) {
     console.log("---------------------------------------")
     console.log("📩 NEW RESERVATION RECEIVED")
     console.log("Name:", name)
+    console.log("Email:", email || "N/A")
     console.log("Phone:", phone)
     console.log("Location:", location)
     console.log("Check-in Date:", check_in_date)
@@ -51,6 +53,7 @@ export async function POST(request: Request) {
             <h2>New Reservation Request</h2>
             <hr />
             <p><strong>Guest Name:</strong> ${name}</p>
+            <p><strong>Email Address:</strong> ${email || "N/A"}</p>
             <p><strong>Phone Number:</strong> ${phone}</p>
             <p><strong>Location:</strong> ${location}</p>
             <p><strong>Check-In Date:</strong> ${check_in_date}</p>

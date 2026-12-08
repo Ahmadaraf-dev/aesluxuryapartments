@@ -4,7 +4,7 @@ import type React from "react"
 
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { X, Calendar, Phone, MapPin, Users, Clock, BabyIcon as Child } from "lucide-react"
+import { X, Calendar, Phone, Mail, MapPin, Users, Clock, BabyIcon as Child } from "lucide-react"
 
 import { submitReservation } from "@/services/booking"
 import jsPDF from "jspdf"
@@ -97,6 +97,8 @@ const handleSubmit = async (e: React.FormEvent) => {
   const lineHeight = 10
 
   doc.text(`Name: ${formData.name}`, 14, y)
+  y += lineHeight
+  doc.text(`Email: ${formData.email || "N/A"}`, 14, y)
   y += lineHeight
   doc.text(`Phone: ${formData.phone}`, 14, y)
   y += lineHeight
@@ -207,21 +209,38 @@ const handleSubmit = async (e: React.FormEvent) => {
                       </div>
                     </div>
 
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Where are you coming from? *
-                      </label>
-                      <div className="relative">
-                        <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
-                        <input
-                          type="text"
-                          name="location"
-                          value={formData.location}
-                          onChange={handleInputChange}
-                          required
-                          className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-colors duration-300"
-                          placeholder="City, State, or Country"
-                        />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                        <div className="relative">
+                          <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
+                          <input
+                            type="email"
+                            name="email"
+                            value={formData.email}
+                            onChange={handleInputChange}
+                            className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-colors duration-300"
+                            placeholder="your.email@example.com"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                          Where are you coming from? *
+                        </label>
+                        <div className="relative">
+                          <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
+                          <input
+                            type="text"
+                            name="location"
+                            value={formData.location}
+                            onChange={handleInputChange}
+                            required
+                            className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-colors duration-300"
+                            placeholder="City, State, or Country"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>

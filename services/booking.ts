@@ -3,6 +3,7 @@ import { API_BASE_URL } from "@/utils/constant"
 // Define interfaces for form data
 interface ReservationFormData {
   name: string;
+  email?: string;
   phone: string;
   location: string;
   checkIn: string;
@@ -60,6 +61,7 @@ export const submitReservation = async (formData: ReservationFormData) => {
     // Format the data to match the backend expectations
     const payload = {
       name: formData.name,
+      email: formData.email || null,
       phone: formData.phone,
       location: formData.location,
       check_in_date: formatDateString(formData.checkIn),
