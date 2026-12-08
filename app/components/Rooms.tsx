@@ -58,7 +58,7 @@ export default function Rooms() {
     },
     {
       name: "Executive Suite Apartment (2 Bedroom)",
-      image: "/images/luxurious.jpg",
+      image: "/images/executive-suite-apartment.jpg",
       prices: {
         single: "₦250,000.00",
         double: "₦270,000.00",
