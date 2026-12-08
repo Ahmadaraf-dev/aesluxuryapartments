@@ -17,6 +17,7 @@ interface ReservationModalProps {
 export default function ReservationModal({ isOpen, onClose, defaultRoomCategory = "" }: ReservationModalProps) {
   const [formData, setFormData] = useState({
     name: "",
+    email: "",
     phone: "",
     location: "",
     checkIn: "",
@@ -60,6 +61,7 @@ const handleSubmit = async (e: React.FormEvent) => {
       setShowSuccess(false);
       setFormData({
         name: "",
+        email: "",
         phone: "",
         location: "",
         checkIn: "",
